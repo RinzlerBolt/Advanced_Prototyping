@@ -1,12 +1,24 @@
 [gd_scene format=3 uid="uid://c2wjjtuyxnmh8"]
 
 [sub_resource type="Environment" id="Environment_3tafr"]
-background_energy_multiplier = 1.41
+background_mode = 2
+background_energy_multiplier = 2.47
+sky_custom_fov = 56.0
 ambient_light_source = 3
 ambient_light_color = Color(0.26293245, 0.26293245, 0.26293245, 1)
 ambient_light_sky_contribution = 0.7
-ambient_light_energy = 3.18
+ambient_light_energy = 3.02
 reflected_light_source = 2
+ssr_enabled = true
+ssr_fade_in = 0.54074967
+ssr_fade_out = 0.054409362
+ssao_enabled = true
+ssao_radius = 5.85
+ssil_enabled = true
+sdfgi_enabled = true
+glow_enabled = true
+glow_normalized = true
+glow_intensity = 1.87
 fog_enabled = true
 fog_light_energy = 0.84
 fog_sun_scatter = 0.41
@@ -28,5 +40,5 @@ keep_aspect = 0
 environment = SubResource("Environment_3tafr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1363329995]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.040571272, -1.4116504)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0697068, -3.0512002)
 mesh = SubResource("CylinderMesh_6r582")
