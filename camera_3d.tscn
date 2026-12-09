@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://c2wjjtuyxnmh8"]
+
+[sub_resource type="Environment" id="Environment_3tafr"]
+background_energy_multiplier = 1.41
+ambient_light_source = 3
+ambient_light_color = Color(0.26293245, 0.26293245, 0.26293245, 1)
+ambient_light_sky_contribution = 0.7
+ambient_light_energy = 3.18
+reflected_light_source = 2
+fog_enabled = true
+fog_light_energy = 0.84
+fog_sun_scatter = 0.41
+fog_density = 0.235
+fog_sky_affect = 0.156
+fog_height = 30.05
+fog_height_density = -1.815
+volumetric_fog_emission_energy = 0.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3tafr"]
+albedo_color = Color(0.3137255, 1, 1, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6r582"]
+material = SubResource("StandardMaterial3D_3tafr")
+
+[node name="Camera3D" type="Camera3D" unique_id=1789607001]
+transform = Transform3D(1, 0, 0, 0, 0.9178445, 0.3969401, 0, -0.3969401, 0.9178445, 0, 1.1672075, 3.424725)
+keep_aspect = 0
+environment = SubResource("Environment_3tafr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1363329995]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.040571272, -1.4116504)
+mesh = SubResource("CylinderMesh_6r582")
