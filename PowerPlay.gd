@@ -13,8 +13,7 @@ class PowerPlay:
 	var PowerPlayRearmTimer: Timer = null # Timer to rearm the power play if it is repeatable
 
 	var powerPlayState: PowerPlayState = PowerPlayState.Idle # State of the power play
-	var powerPlayTimeline: Animation = null # Timeline to play the power play animation
-	var powerPlayShockwaveEffect: Node3D = null # Shockwave effect to play when the power play is triggered
+	var powerPlayTimeline: AnimationTimeline = null # Timeline to play the power play animation
 
 	# Power Play Properties
 	@export var is_it_repeatable: bool = false # If this can be triggered multiple times
@@ -23,6 +22,7 @@ class PowerPlay:
 
 	# Power Play Animation & Shockwave Effect Properties.
 	@export var powerPlayAnimation: Animation = null # Animation to play when the power play is triggered
+	@export var powerPlayShockwaveEffect: Node3D = null # Shockwave effect to play when the power play is triggered
 	@export var ShockwaveWidth: float = 10.0 # Width of the shockwave effect
 	@export var ShockwavePower: float = 10.0 # Power of the shockwave effect
 	
