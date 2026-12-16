@@ -34,6 +34,13 @@ albedo_color = Color(0.3137255, 1, 1, 1)
 [sub_resource type="CylinderMesh" id="CylinderMesh_6r582"]
 material = SubResource("StandardMaterial3D_3tafr")
 
+[sub_resource type="Curve3D" id="Curve3D_m5h5e"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, -10, 0, 0, 10, 0, 0, 10, -5, 10, 0, 0, 0, 0, 0, 0, 17.13047, -0.015263438, 0.035293102),
+"tilts": PackedFloat32Array(-0.5, -0.5, 0)
+}
+point_count = 3
+
 [node name="Camera3D" type="Camera3D" unique_id=1789607001]
 transform = Transform3D(1, 0, 0, 0, 0.9178445, 0.3969401, 0, -0.3969401, 0.9178445, 0, 1.1672075, 3.424725)
 keep_aspect = 0
@@ -42,3 +49,7 @@ environment = SubResource("Environment_3tafr")
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1363329995]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0697068, -3.0512002)
 mesh = SubResource("CylinderMesh_6r582")
+
+[node name="Path3D" type="Path3D" parent="." unique_id=1635052051]
+transform = Transform3D(0.99991024, 0.005318611, -0.012298223, -0.005318612, 0.99998593, 3.272295e-05, 0.012298224, 3.2693148e-05, 0.9999244, -2.5737793, -0.060238004, 0.13928843)
+curve = SubResource("Curve3D_m5h5e")
