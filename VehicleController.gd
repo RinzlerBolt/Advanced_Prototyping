@@ -1,25 +1,27 @@
 extends Node
+class_name VehicleController
 
-var vehicle: vehicle # Create a new instance of the Vehicle class for the player
+
+@export var vehicle: Vehicle = null # Points to the vehicle node in the scene tree
 
 func _ready() -> void:
-	player_vehicle = vehicle.new("player", 0.0)
-	add_child(player_vehicle)
+	vehicle = Vehicle.new("player")
+	add_child(vehicle)
 
 # Player Controller
 func _input(event: InputEvent) -> void:
-	if player_vehicle == null:
+	if vehicle == null:
 		return
 	if event.is_action_pressed("ui_up"):
-		player_vehicle.increment_speed(1.0) # Increase speed by 1
+		vehicle.increment_speed(1.0) # Increase speed by 1
 	elif event.is_action_pressed("ui_down"):
-		player_vehicle.increment_speed(-1.0) # Decrease speed by 1
-	elif event.is_action_pressed("ui_left") and player_vehicle.vehicle_body:
+		vehicle.increment_speed(-1.0) # Decrease speed by 1
+	elif event.is_action_pressed("ui_left") and vehicle.vehicle_body:
 		# Turn player negative right
-		player_vehicle.vehicle_body.apply_torque_impulse(Vector3(0, -1, 0) * player_vehicle.handling)
-	elif event.is_action_pressed("ui_right") and player_vehicle.vehicle_body:
+		vehicle.vehicle_body.apply_torque_impulse(Vector3(0, -1, 0) * vehicle.handling)
+	elif event.is_action_pressed("ui_right") and vehicle.vehicle_body:
 		# Turn player right
-		player_vehicle.vehicle_body.apply_torque_impulse(Vector3(0, 1, 0) * player_vehicle.handling)
+		vehicle.vehicle_body.apply_torque_impulse(Vector3(0, 1, 0) * vehicle.handling)
 	elif event.is_action_pressed("ui_PowerPlayMinor"):
 		print("Minor not implemented")
 		# Trigger a minor accident
