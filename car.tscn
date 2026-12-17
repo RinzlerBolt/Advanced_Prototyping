@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c3ygkt4e67qtk"]
+
+[ext_resource type="Script" uid="uid://bifuj0htgus4j" path="res://Vehicle.gd" id="1_uoj53"]
+[ext_resource type="Script" uid="uid://dktwc4k8i4rhj" path="res://VehicleController.gd" id="2_k61xc"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yy8cx"]
+size = Vector3(2, 1, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yy8cx"]
+size = Vector3(2, 1, 4)
+
+[node name="Car" type="RigidBody3D" unique_id=389572877]
+script = ExtResource("1_uoj53")
+
+[node name="CarBody" type="CollisionShape3D" parent="." unique_id=38972853]
+shape = SubResource("BoxShape3D_yy8cx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CarBody" unique_id=1015852156]
+mesh = SubResource("BoxMesh_yy8cx")
+
+[node name="CarController" type="Node3D" parent="." unique_id=1968330564 node_paths=PackedStringArray("vehicle")]
+script = ExtResource("2_k61xc")
+vehicle = NodePath("..")

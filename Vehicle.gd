@@ -1,4 +1,4 @@
-extends VehicleBody3D
+extends RigidBody3D
 class_name Vehicle
 
 # Vehicle specifiers
@@ -56,12 +56,6 @@ var is_meridia_attacking: bool = false # Meridian Squadron is attacking the play
 func _init(playerName: String = "", vehicleSpeed: float = 0.0) -> void:
 	vehicle_name = playerName
 	speed = vehicleSpeed
-
-func _ready() -> void:
-	if vehicle_body == null:
-		vehicle_body = RigidBody3D.new()
-	if vehicle_body.get_parent() == null:
-		add_child(vehicle_body)
 
 func IncrementPower(points: float) -> void:
 	if points >= 100:
