@@ -30,10 +30,10 @@ var rubber_banding: bool = false # If the AI is rubber banding or not. Rubber ba
 @export var handling: float = 10.0 # Handling of the vehicle
 
 # Vehicle Object Specifiers
-var vehicle_body: RigidBody3D = null # The vehicle's body.
-var vehicle_mesh: MeshInstance3D = null # The vehicle's mesh.
-var vehicle_camera: Camera3D = null # The vehicle's camera.
-var vehicle_wheels: Array[RigidBody3D] = [] # The vehicle's wheels. This will be an array of Wheel objects.
+@export var vehicle_body: RigidBody3D = null # The vehicle's body.
+@export var vehicle_mesh: MeshInstance3D = null # The vehicle's mesh.
+@export var vehicle_camera: Camera3D = null # The vehicle's camera.
+@export var vehicle_wheels: Array[RigidBody3D] = [] # The vehicle's wheels. This will be an array of Wheel objects.
 
 # UI Specifiers
 var power_bar_ui: TextureProgressBar = null # UI element for the power bar

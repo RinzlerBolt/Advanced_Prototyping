@@ -9,8 +9,18 @@ size = Vector3(2, 1, 4)
 [sub_resource type="BoxMesh" id="BoxMesh_yy8cx"]
 size = Vector3(2, 1, 4)
 
-[node name="Car" type="RigidBody3D" unique_id=389572877]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_yy8cx"]
+height = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bglrl"]
+height = 0.5
+
+[node name="Car" type="RigidBody3D" unique_id=389572877 node_paths=PackedStringArray("vehicle_body", "vehicle_mesh", "vehicle_wheels")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7114055, -0.3163755, -0.9805455)
 script = ExtResource("1_uoj53")
+vehicle_body = NodePath(".")
+vehicle_mesh = NodePath("CarBody/MeshInstance3D")
+vehicle_wheels = [NodePath("Wheel"), NodePath("Wheel2"), NodePath("Wheel3"), NodePath("Wheel4")]
 
 [node name="CarBody" type="CollisionShape3D" parent="." unique_id=38972853]
 shape = SubResource("BoxShape3D_yy8cx")
@@ -21,3 +31,39 @@ mesh = SubResource("BoxMesh_yy8cx")
 [node name="CarController" type="Node3D" parent="." unique_id=1968330564 node_paths=PackedStringArray("vehicle")]
 script = ExtResource("2_k61xc")
 vehicle = NodePath("..")
+
+[node name="Wheel" type="RigidBody3D" parent="." unique_id=7572281]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.3377864, 0, -1.4909987)
+
+[node name="Wheel" type="CollisionShape3D" parent="Wheel" unique_id=112519397]
+shape = SubResource("CylinderShape3D_yy8cx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel/Wheel" unique_id=336841372]
+mesh = SubResource("CylinderMesh_bglrl")
+
+[node name="Wheel2" type="RigidBody3D" parent="." unique_id=2100106397]
+
+[node name="Wheel4" type="CollisionShape3D" parent="Wheel2" unique_id=302304441]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.2404728, 0, 1.4769144)
+shape = SubResource("CylinderShape3D_yy8cx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel2/Wheel4" unique_id=961390693]
+mesh = SubResource("CylinderMesh_bglrl")
+
+[node name="Wheel3" type="RigidBody3D" parent="." unique_id=1008830679]
+
+[node name="Wheel3" type="CollisionShape3D" parent="Wheel3" unique_id=161944543]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 1.2404728, 0, -1.4909987)
+shape = SubResource("CylinderShape3D_yy8cx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel3/Wheel3" unique_id=241265476]
+mesh = SubResource("CylinderMesh_bglrl")
+
+[node name="Wheel4" type="RigidBody3D" parent="." unique_id=1185319740]
+
+[node name="Wheel2" type="CollisionShape3D" parent="Wheel4" unique_id=771573066]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -1.3377864, 0, 1.4769144)
+shape = SubResource("CylinderShape3D_yy8cx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wheel4/Wheel2" unique_id=1408036366]
+mesh = SubResource("CylinderMesh_bglrl")
