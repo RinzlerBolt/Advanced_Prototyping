@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://bkomcdaxcddxk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yy8cx"]
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxMesh" id="BoxMesh_yy8cx"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rwgbx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_hmilt"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_vx0v2"]
+
+[sub_resource type="Sky" id="Sky_umn85"]
+sky_material = SubResource("ProceduralSkyMaterial_vx0v2")
+
+[sub_resource type="Environment" id="Environment_yy8cx"]
+background_mode = 2
+background_energy_multiplier = 1.85
+sky = SubResource("Sky_umn85")
+
+[sub_resource type="CameraAttributesPractical" id="CameraAttributesPractical_bglrl"]
+
+[sub_resource type="Compositor" id="Compositor_rwgbx"]
+
+[node name="TestTrack" type="Node3D" unique_id=1039670606]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1929527497]
+
+[node name="FloorMesh" type="CollisionShape3D" parent="Floor" unique_id=1840376177]
+rotation_order = 0
+shape = SubResource("BoxShape3D_yy8cx")
+debug_color = Color(0.48570347, 0.48570353, 0.48570347, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor/FloorMesh" unique_id=89598737]
+transform = Transform3D(200, 0, 0, 0, 1, 0, 0, 0, 200, 0, 0, 0)
+mesh = SubResource("BoxMesh_yy8cx")
+
+[node name="Ramp" type="StaticBody3D" parent="." unique_id=1532465049]
+transform = Transform3D(1, 0, 0, 0, 0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0.2104125, 30)
+
+[node name="FloorMesh" type="CollisionShape3D" parent="Ramp" unique_id=1908268719]
+rotation_order = 0
+shape = SubResource("BoxShape3D_rwgbx")
+debug_color = Color(0.48570347, 0.48570353, 0.48570347, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp/FloorMesh" unique_id=508175190]
+mesh = SubResource("BoxMesh_hmilt")
+
+[node name="Ramp2" type="StaticBody3D" parent="." unique_id=1277338531]
+transform = Transform3D(1, 0, 0, 0, 0.8660258, -0.5000003, 0, 0.5000003, 0.8660258, -2.5995057, 0.28629577, 29.989183)
+
+[node name="FloorMesh" type="CollisionShape3D" parent="Ramp2" unique_id=1841508806]
+rotation_order = 0
+shape = SubResource("BoxShape3D_rwgbx")
+debug_color = Color(0.48570347, 0.48570353, 0.48570347, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ramp2/FloorMesh" unique_id=1721798426]
+mesh = SubResource("BoxMesh_hmilt")
+
+[node name="Wall" type="StaticBody3D" parent="." unique_id=1926819539]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 1, 7.2562594, 5.258869, 26.189285)
+
+[node name="FloorMesh" type="CollisionShape3D" parent="Wall" unique_id=1218032559]
+rotation_order = 0
+shape = SubResource("BoxShape3D_rwgbx")
+debug_color = Color(0.48570347, 0.48570353, 0.48570347, 1)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Wall/FloorMesh" unique_id=392706643]
+mesh = SubResource("BoxMesh_hmilt")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=479777224]
+transform = Transform3D(0.8660253, -0.35355335, 0.35355335, 0.22449023, 0.9067726, 0.35688618, -0.44677073, -0.22970319, 0.8646572, 0, 2.8841467, 0)
+shadow_enabled = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=141980076]
+transform = Transform3D(-0.9040582, 0, 0.42740935, 0, 1, 0, -0.42740935, 0, -0.9040582, 10.617084, 3.7782288, 14.348502)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=175760286]
+environment = SubResource("Environment_yy8cx")
+camera_attributes = SubResource("CameraAttributesPractical_bglrl")
+compositor = SubResource("Compositor_rwgbx")
